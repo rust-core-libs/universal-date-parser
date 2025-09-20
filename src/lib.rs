@@ -3,11 +3,9 @@
 //! A comprehensive date parsing library that can intelligently parse dates from virtually any format
 //! into standardized output. Features automatic format detection, timezone awareness, and robust error handling.
 
-use chrono::{DateTime, NaiveDate, NaiveDateTime, Utc, TimeZone, FixedOffset, Datelike, Timelike};
+use chrono::{DateTime, NaiveDate, NaiveDateTime, Utc, TimeZone, FixedOffset, Datelike};
 use regex::Regex;
 use serde::{Deserialize, Serialize};
-use std::ffi::{CStr, CString};
-use std::os::raw::{c_char, c_int};
 use wasm_bindgen::prelude::*;
 use lazy_static::lazy_static;
 
