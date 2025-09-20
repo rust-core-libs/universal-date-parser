@@ -1,0 +1,52 @@
+[package]
+name = "universal-date-parser"
+version = "1.0.0"
+edition = "2021"
+description = "Universal date parser that can parse any date format into standardized output with intelligent format detection"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/rust-core-libs/universal-date-parser"
+keywords = ["date", "parsing", "time", "datetime", "universal"]
+categories = ["date-and-time", "parsing", "data-structures"]
+readme = "README.md"
+documentation = "https://docs.rs/universal-date-parser"
+exclude = [
+    "target/*",
+    "pkg/*",
+    ".wasm-pack-log",
+    "node_modules/*",
+    "criterion/*",
+    "*.log",
+    ".vscode/*",
+    ".git/*",
+    "doc/*"
+]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+regex = "1.10"
+lazy_static = "1.4"
+wasm-bindgen = "0.2"
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "parsing_benchmark"
+harness = false
+
+[features]
+default = ["timezone-aware", "format-detection"]
+timezone-aware = []
+format-detection = []
+strict-parsing = []
+fuzzy-parsing = []
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
