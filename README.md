@@ -317,3 +317,12 @@ at your option.
 - [Documentation](https://docs.rs/universal-date-parser)
 - [Repository](https://github.com/rust-core-libs/universal-date-parser)
 - [Issue Tracker](https://github.com/rust-core-libs/universal-date-parser/issues)
+
+<!-- BEGIN gh-mutual-linking -->
+
+---
+
+### Related projects
+
+- [**slugify-core**](https://github.com/rust-core-libs/slugify-core)
+<!-- END gh-mutual-linking -->
